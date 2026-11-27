@@ -1,0 +1,48 @@
+{
+  "name": "verigate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Concordium Testnet agent trust, CCD settlement and decision evidence",
+  "engines": {
+    "node": ">=24.21.0 <25"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p web/tsconfig.json && vite build --config web/vite.config.ts",
+    "test": "node --disable-warning=ExperimentalWarning node_modules/vitest/vitest.mjs run",
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning dist/server/src/server/gateway.js",
+    "dev:api": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning --import tsx src/server/gateway.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "mcp": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning dist/server/src/mcp/server.js",
+    "cli": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning --import tsx src/cli/index.ts",
+    "testnet:setup": "node --env-file-if-exists=.env --import tsx scripts/testnet-setup.ts"
+  },
+  "dependencies": {
+    "@concordium/browser-wallet-api-helpers": "^3.3.0",
+    "@concordium/web-sdk": "12.1.0",
+    "@fastify/cors": "^11.2.0",
+    "@fastify/static": "^11.0.0",
+    "@fontsource-variable/instrument-sans": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@protobuf-ts/grpc-transport": "^2.11.1",
+    "ethers": "^6.16.0",
+    "fastify": "^5.6.0",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.3.6"
+  },
+  "overrides": { "@concordium/web-sdk": { "uuid": "11.1.1" } },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "playwright-core": "^1.58.2",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.0"
+  }
+}

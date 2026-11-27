@@ -1,0 +1,19 @@
+# Key material and local configuration
+.env
+.env.*
+!.env.example
+keys/
+*.pem
+*.key
+
+# Dependencies, state and build output
+node_modules/
+dist/
+data/
+coverage/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
+.DS_Store
+codex-build-prompt.txt

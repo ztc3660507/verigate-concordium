@@ -1,0 +1,51 @@
+{
+  "network": "testnet",
+  "agents": {
+    "provider": {
+      "address": "4fePS5auHSSZePTfbGHjGTxNP11UPfApfsCtwcFCZGMh91s8AY",
+      "tokenId": "1536",
+      "tokenAddress": "JyP9TtRgLQUv2CJoL2Wd8",
+      "registrationTx": "26892cfdae773099a96006fb294f671036ae898e5ce463626347fc9abe6c2a74",
+      "bindingTx": "05fa7e3ccb2ac90f3cca3bfbd02a696ef5c9d9669794ee21be6b610bf12183ad",
+      "cardUri": "https://gist.githubusercontent.com/ztc3660507/aedd877b775e435c21785685dc24d355/raw/38c12d318078fcddc0f74ec06a13e0da5524b114/agent-card.json",
+      "cardHash": "6e77a44b329f0acf15f67c240508b79c1c24bc7be8d5f3f7fb1bdb9472f9b668",
+      "cardTx": "95ffa2be24cd382a58fe9df8c68bcd0f012cd3e2824d2b4d6d4cf148aec1ff6a",
+      "badgeValid": true
+    },
+    "caller": {
+      "address": "4gmegaD54z9fEzkMMhk8RnAWaPuPzcsjJTnvqqpbTwVYWPzidw",
+      "tokenId": "1537",
+      "tokenAddress": "JyP9TuXAGRyqrKYXqDpjM",
+      "registrationTx": "c680c19448713a7ff4d1c73352397347e1e7d3d86e948d6abf5a9ce722ce14c1",
+      "bindingTx": "ae6e8c4bfa2f9d99b2f75fb153e1700251f6a2468983302808b225fcee088784",
+      "cardUri": "https://gist.githubusercontent.com/ztc3660507/00011365904662ff62e5301060a65e36/raw/c09c04ceb5de03661e2bfe8f69590c0ea39b8fd6/testnet-caller.json",
+      "cardHash": "d6c7626a155b19fb9d3679948b5b96c6ce78c47b877a22437a2346a889efad07",
+      "cardTx": "ee79c10b62d431175474d0a84389fa5084cb73242f8e19113651d8464d597e69",
+      "badgeValid": true
+    },
+    "transfer": {
+      "address": "4fePS5auHSSZePTfbGHjGTxNP11UPfApfsCtwcFCZGMh91s8AY",
+      "tokenId": "1538",
+      "tokenAddress": "JyP9TvceCTUmgSnL6HkYz",
+      "registrationTx": "331a2e4417fc50c419658cf5d1da9f251434e61c5e617fcd96f5c7a53c3263dd",
+      "bindingTx": "2339f37a31a8e94dea920ef14ac29af0c66ee3ec01ec58d7a1ea82d9206e332a",
+      "transferTx": "2757c808061125b64a5101ac9fd300edabe2a0013dd4c2930d34967a6c5836b9"
+    },
+    "revoked": {
+      "address": "4fePS5auHSSZePTfbGHjGTxNP11UPfApfsCtwcFCZGMh91s8AY",
+      "tokenId": "1539",
+      "tokenAddress": "JyP9Twi88UyhWa24a3PGj",
+      "registrationTx": "c94c8d920b5f8b503b092e9dbd42bf6287f3202b32961ab3f852c2c65ecc077f",
+      "revokeTx": "712d2ffc20d0ff5702511c059bdc62b1d5d0f2b9f6898bb2846c019fae8bd984"
+    },
+    "tampered": {
+      "address": "4fePS5auHSSZePTfbGHjGTxNP11UPfApfsCtwcFCZGMh91s8AY",
+      "tokenId": "1540",
+      "tokenAddress": "JyP9Txoc4WUdLhFu8tLNE",
+      "registrationTx": "c706a8c845ca362f29741c2e1cdfb7e3bf2eacfb4898ff4ff2c2f90461f4dd21",
+      "cardTx": "6e12e81e30a25b6f4de80bf8688685710ce2e106a18752256597c59e1334e6b8",
+      "cardUri": "https://gist.githubusercontent.com/ztc3660507/aedd877b775e435c21785685dc24d355/raw/38c12d318078fcddc0f74ec06a13e0da5524b114/agent-card.json",
+      "cardHash": "d63cc2565ad18456db35059ca1ac0afee30dfc2a802affc38769dc56213683b5"
+    }
+  }
+}
