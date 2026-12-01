@@ -4,6 +4,9 @@ import {
   Activity, ArrowLeft, ArrowRight, Atom, BadgeCheck, Blocks, CircleHelp, Database, Download, ExternalLink as LinkIcon,
   FileCheck2, Fingerprint, FlaskConical, Grid2X2, History, KeyRound, Layers3, RefreshCw, Search, Shield, WalletCards, Zap,
 } from "lucide-react";
+import { GatePipeline, ProofStrip } from "./Architecture";
+import { RecordedCases } from "./RecordedCases";
+import brandMark from "./art/verigate.svg";
 import { api, ApiError, ccd, compact, downloadAudit, exactNumber, labelFor } from "./api";
 import type { AgentList, AuditData, Health, Inspection, ScenarioId, ScenarioRun } from "./api";
 import { CheckList, CopyButton, ErrorText, ExternalLink, LoadingChecks, Notice, Tag } from "./components";
@@ -34,16 +37,20 @@ export function App() {
     void api<Health>("/api/live/status").then((value) => {
       setHealth(value);
       setHealthError(false);
-    }).catch(() => setHealthError(true));
+    }).catch(() => {
+      setHealthError(true);
+      setHealth(previous => previous && { ...previous, connected: false, height: null, blockHash: null });
+    });
   }, []);
   useEffect(refreshHealth, [refreshHealth]);
 
   return <div className="app">
+    <a className="skip" href="#main-content">Skip to workbench</a>
     <header className="topbar">
       <div className="shell topbar-inner">
         <button className="brand" onClick={() => setTab("inspector")} aria-label="VeriGate, open live inspector">
-          <span className="mark"><Shield size={21} strokeWidth={1.9} /><i /></span>
-          <span>VeriGate<small>Trust console</small></span>
+          <img className="brand-mark" src={brandMark} alt="" />
+          <span>VeriGate<small>Concordium Trusted Agent Gateway</small></span>
         </button>
         <nav aria-label="Console sections" className="tabs">
           {pages.map(([id, label, Icon]) => <button key={id} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}>
@@ -51,14 +58,15 @@ export function App() {
           </button>)}
         </nav>
         <div className="top-actions">
-          <Tag tone={health?.connected && !healthError ? "green" : "amber"} dot>{healthError || health?.connected === false ? "Connection delayed" : "Concordium Testnet"}</Tag>
+          <Tag tone={health?.connected && !healthError ? "green" : "amber"} dot>{healthError || health?.connected === false ? "Testnet delayed" : health?.connected ? "Testnet live" : "Connecting"}</Tag>
           <button className="icon-button" title="Wallet setup" aria-label="Wallet setup" aria-pressed={tab === "wallet"} onClick={() => setTab("wallet")}><KeyRound size={17} /></button>
         </div>
       </div>
     </header>
+    <ProofStrip />
 
-    <main className="shell main" id="main-content">
-      {tab === "inspector" && <Inspector health={health} refreshHealth={refreshHealth} openDemo={() => setTab("playground")} />}
+    <main className="shell main" id="main-content" tabIndex={-1}>
+      {tab === "inspector" && <Inspector health={health} healthError={healthError} refreshHealth={refreshHealth} openDemo={() => setTab("playground")} />}
       {tab === "playground" && <Playground health={health} token={token} />}
       {tab === "audit" && <Audit token={token} setToken={setToken} />}
       {tab === "wallet" && <Suspense fallback={<Notice>Loading Wallet for Web setup…</Notice>}><WalletSetup token={token} /></Suspense>}
@@ -77,7 +85,7 @@ function PageHeader({ heading, text, children }: { heading: string; text: string
   </div>;
 }
 
-function Inspector({ health, refreshHealth, openDemo }: { health?: Health; refreshHealth: () => void; openDemo: () => void }) {
+function Inspector({ health, healthError, refreshHealth, openDemo }: { health?: Health; healthError: boolean; refreshHealth: () => void; openDemo: () => void }) {
   const [text, setText] = useState("");
   const [explicit, setExplicit] = useState("");
   const [inputError, setInputError] = useState("");
@@ -129,12 +137,16 @@ function Inspector({ health, refreshHealth, openDemo }: { health?: Health; refre
   const displayToken = agent?.token_id ?? selected ?? "…";
 
   return <>
-    <PageHeader heading="Agent inspector" text="Look up a Testnet agent and inspect its on-chain trust evidence.">
+    <PageHeader heading="Verification workbench" text="Inspect an agent’s credentials or send a signed request through the gateway.">
+      <div className="heading-actions">
       <button className="button secondary refresh-button" onClick={() => { refreshHealth(); setRefresh((value) => value + 1); }}>
-        <RefreshCw size={15} className={busy ? "spin" : undefined} /> Refresh live data
+        <RefreshCw size={15} className={busy ? "spin" : undefined} /> Refresh data
       </button>
+      <button className="button primary" onClick={openDemo}>Run a scenario <ArrowRight size={15} /></button>
+      </div>
     </PageHeader>
 
+    <GatePipeline />
     <section className="telemetry" aria-label="Testnet registry summary">
       <div className="metric"><span className="metric-icon"><Blocks size={18} /></span><div><p>CIS-8004 registry</p><strong>{health ? `<${health.registry.index}, ${health.registry.subindex}>` : "<12802, 0>"}</strong></div>{health && <a className="metric-link" href={health.explorer} target="_blank" rel="noreferrer" aria-label="View registry contract on CCDScan"><LinkIcon size={14} /></a>}</div>
       <div className="metric"><span className="metric-icon"><Database size={17} /></span><div><p>Indexed agents</p><strong>{list ? exactNumber(list.total) : "—"}</strong></div></div>
@@ -143,14 +155,14 @@ function Inspector({ health, refreshHealth, openDemo }: { health?: Health; refre
 
     <div className="inspector-layout">
       <aside className="panel agent-picker">
-        <div className="panel-heading"><div><h2>Agent registry</h2><p>Find a CIS-8004 token</p></div><Layers3 size={17} /></div>
+        <div className="panel-heading"><div><h2>Agent registry</h2><p>Search by token ID or address</p></div><Layers3 size={17} /></div>
         <form className="search" onSubmit={search}>
           <div className="search-field"><Search size={17} /><input aria-label="Token ID or token address" placeholder="Token ID or address" value={text} onChange={(event) => { setText(event.target.value); setInputError(""); }} maxLength={48} /></div>
           <button className="button primary" type="submit">Inspect</button>
         </form>
         {inputError && <p className="form-error" role="alert">{inputError}</p>}
         {health?.agents.provider && <button className="featured-agent" aria-pressed={selected === health.agents.provider} onClick={() => setExplicit(health.agents.provider ?? "")}>
-          <span className="featured-icon"><BadgeCheck size={19} /></span><span><strong>VeriGate</strong><small>Token #{health.agents.provider}</small></span><ArrowRight size={16} />
+          <span className="featured-icon"><BadgeCheck size={19} /></span><span><strong>VeriGate provider</strong><small>Token #{health.agents.provider}</small></span><ArrowRight size={16} />
         </button>}
         <div className="registry-table">
           <div className="registry-table-head"><span>Token</span><span>Registry status</span></div>
@@ -173,7 +185,7 @@ function Inspector({ health, refreshHealth, openDemo }: { health?: Health; refre
         <section className="panel subject" aria-label="Selected agent">
           <div className="subject-header">
             <span className="subject-icon"><Fingerprint size={26} strokeWidth={1.6} /></span>
-            <div className="subject-title"><h2>{selected ? labelFor(displayToken, health) : "Registry evidence"}</h2>
+            <div className="subject-title"><div className="subject-kicker">Selected agent {agent && <code>#{agent.token_id}</code>}</div><h2>{selected ? labelFor(displayToken, health) : "Registry evidence"}</h2>
               <div className="inline"><span className="mono truncate" title={agent?.token_address}>{agent?.token_address ?? (selected ? `Token ${selected}` : "Select an agent")}</span>
               {agent && <CopyButton value={agent.token_address} label="Copy token address" />}</div></div>
             {card?.evidence?.badgeVerified ? <Tag tone="green"><BadgeCheck size={13} /> Verified badge</Tag>
@@ -188,10 +200,10 @@ function Inspector({ health, refreshHealth, openDemo }: { health?: Health; refre
 
         <section className="panel pipeline">
           <div className="panel-heading">
-            <div><h2>Trust checks</h2><p>Registry, signature, payment and audit evidence</p></div>
+            <div><h2>Trust checks</h2><p>Expand a check to inspect its evidence</p></div>
             {inspection ? <span className="check-count"><strong>{inspection.checks.filter((check) => check.status === "PASS").length}<i>/</i>7</strong> passed</span> : <span className="check-count"><strong>7</strong> checks</span>}
           </div>
-          {error ? <ErrorText error={error} /> : inspection ? <CheckList key={selected} verdict={inspection} /> : <LoadingChecks />}
+          {error ? <ErrorText error={error} /> : inspection ? <CheckList key={selected} verdict={inspection} /> : !selected && healthError ? <Notice>Gateway status is unavailable. Refresh data or inspect a token by ID.</Notice> : <LoadingChecks />}
           {inspection && <div className="pipeline-footer"><span><CircleHelp size={15} /> The playground runs signed requests and CCD settlements.</span><button className="text-button" onClick={openDemo}>Open playground <ArrowRight size={14} /></button></div>}
         </section>
 
@@ -213,6 +225,7 @@ function Playground({ health, token }: { health?: Health; token: string }) {
   const [outcomes, setOutcomes] = useState<Partial<Record<ScenarioId, string>>>({});
   const [error, setError] = useState<unknown>();
   const [sponsored, setSponsored] = useState(false);
+  const [recorded, setRecorded] = useState(false);
   const plan = demoCases.find((item) => item.id === current);
   const price = health?.price ? ccd(health.price) + " test CCD" : "test CCD";
 
@@ -234,9 +247,9 @@ function Playground({ health, token }: { health?: Health; token: string }) {
 
   return <>
     <PageHeader heading="Trust playground" text="Run signed requests through the live gateway and inspect the outcome.">
-      <Tag tone="green" dot>Testnet transactions</Tag>
+      <div className="mode-picker" aria-label="Scenario source"><button aria-pressed={!recorded} disabled={running} onClick={() => setRecorded(false)}>Live runs</button><button aria-pressed={recorded} disabled={running} onClick={() => setRecorded(true)}>Recorded fixtures</button></div>
     </PageHeader>
-    <div className="playground-layout">
+    {recorded ? <RecordedCases cases={demoCases} /> : <div className="playground-layout">
       <section className="panel scenario-panel">
         <div className="panel-heading"><div><h2>Scenarios</h2><p>Select a case to run it</p></div><FlaskConical size={18} /></div>
         {health?.demoAvailable === false && <Notice>Provision the local demo accounts to run signed scenarios.</Notice>}
@@ -257,12 +270,13 @@ function Playground({ health, token }: { health?: Health; token: string }) {
             <div className="result-meta"><span><small>Caller token</small><strong>#{result.verdict.agent?.token_id ?? "—"}</strong></span>
               <span><small>Mutual signature</small><strong>{result.attested ? "Verified" : "—"}</strong></span>
               <span><small>Audit entry</small><strong>#{result.verdict.audit?.sequence ?? "—"}</strong></span></div>
-            {result.verdict.links.transaction && <div className="receipt"><Zap size={17} /><div><strong>Finalized Testnet receipt</strong><small className="mono">{compact(result.proof?.txHash, 18, 12)}</small></div><ExternalLink href={result.verdict.links.transaction}>View on CCDScan</ExternalLink></div>}
+            {result.verdict.links.transaction && <div className="receipt"><Zap size={17} /><div><strong>{result.proof?.kind === "sponsored-voucher" ? "Protocol-10 sponsored receipt" : "Finalized Testnet receipt"}</strong><small className="mono">{compact(result.proof?.txHash, 18, 12)}</small></div><ExternalLink href={result.verdict.links.transaction}>View on CCDScan</ExternalLink></div>}
+            {result.verdict.audit && <details className="receipt-detail"><summary>Decision receipt</summary><dl><dt>Audit entry hash</dt><dd><code>{result.verdict.audit.entryHash}</code></dd><dt>Service response signature</dt><dd>{result.attested ? "Verified by the scenario client" : "No verified attestation returned"}</dd></dl></details>}
           </> : <div className="result-empty"><span><Zap size={23} /></span><h3>{running ? "Running live scenario" : "Select a scenario"}</h3><p>{running ? "CCD settlement can take several blocks. The verdict appears after finality." : "The console will show the gate verdict and the supporting evidence."}</p></div>}
         </section>
         {result && <section className="panel pipeline"><div className="panel-heading"><div><h2>Trust checks</h2><p>{result.verdict.policyVersion}</p></div></div><CheckList key={result.verdict.audit?.sequence} verdict={result.verdict} /></section>}
       </div>
-    </div>
+    </div>}
   </>;
 }
 
@@ -310,10 +324,10 @@ function Audit({ token, setToken }: { token: string; setToken: (token: string) =
       </div></div>
       <div className="audit-toolbar">{(["all", "ALLOW", "DENY"] as const).map((value) => <button key={value} className="filter-button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{value === "all" ? "All decisions" : value === "ALLOW" ? "Allowed" : "Denied"}</button>)}</div>
       {rows?.length ? <div className="table-scroll"><table><thead><tr><th scope="col">Sequence</th><th scope="col">Verdict</th><th scope="col">Caller</th><th scope="col">Decision reason</th><th scope="col">Timestamp</th><th scope="col">Entry hash</th></tr></thead>
-        <tbody>{rows.map((entry) => <tr key={entry.sequence}><td className="mono">#{entry.sequence}</td><td><Tag tone={entry.decision === "ALLOW" ? "green" : "danger"} dot>{entry.decision}</Tag></td>
-          <td className="mono" title={entry.token_address ?? ""}>{entry.ccdscan_url ? <ExternalLink href={entry.ccdscan_url}>{compact(entry.token_address, 8, 4)}</ExternalLink> : compact(entry.token_address)}</td>
-          <td title={entry.reason_codes.join(", ")}>{entry.reason_codes[0] ?? "All required checks passed"}</td><td><time dateTime={entry.timestamp}>{new Date(entry.timestamp).toLocaleString()}</time></td>
-          <td className="mono"><span title={entry.entryHash}>{compact(entry.entryHash, 8, 5)}</span><CopyButton value={entry.entryHash} label={`Copy audit hash for entry ${entry.sequence}`} /></td></tr>)}</tbody></table></div> :
+        <tbody>{rows.map((entry) => <tr key={entry.sequence}><td data-label="Sequence" className="mono">#{entry.sequence}</td><td data-label="Verdict"><Tag tone={entry.decision === "ALLOW" ? "green" : "danger"} dot>{entry.decision}</Tag></td>
+          <td data-label="Caller" className="mono" title={entry.token_address ?? ""}>{entry.ccdscan_url ? <ExternalLink href={entry.ccdscan_url}>{compact(entry.token_address, 8, 4)}</ExternalLink> : compact(entry.token_address)}</td>
+          <td data-label="Decision reason" className="reason-cell" title={entry.reason_codes.join(", ")}>{entry.reason_codes[0] ?? "All required checks passed"}</td><td data-label="Timestamp"><time dateTime={entry.timestamp}>{new Date(entry.timestamp).toLocaleString()}</time></td>
+          <td data-label="Entry hash" className="mono"><span title={entry.entryHash}>{compact(entry.entryHash, 8, 5)}</span><CopyButton value={entry.entryHash} label={`Copy audit hash for entry ${entry.sequence}`} /></td></tr>)}</tbody></table></div> :
         <Notice>{loading ? "Verifying the audit chain…" : "There are no visible decisions for this filter."}</Notice>}
     </section>
   </>;

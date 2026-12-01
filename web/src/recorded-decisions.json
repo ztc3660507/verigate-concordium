@@ -1,0 +1,90 @@
+{
+  "verified": {
+    "sequence": 35,
+    "timestamp": "2026-11-27T02:47:31.361Z",
+    "decision": "ALLOW",
+    "reason_codes": [],
+    "entryHash": "9b2917ebf57c476ade854c95d59b3d670465a356f3d38a5beedb4449d331509b",
+    "x402_tx_hash": "833df69998974d89d531ee201b1ccd62ea133aa161372da362ab6dd17ebb5827",
+    "token_address": "JyP9TuXAGRyqrKYXqDpjM"
+  },
+  "sponsored": {
+    "sequence": 21,
+    "timestamp": "2026-11-27T02:42:13.868Z",
+    "decision": "ALLOW",
+    "reason_codes": [],
+    "entryHash": "d4c889494d42d4e400d9cac77f7837a5d859cd622a930369a01da88e0b4a9dc7",
+    "x402_tx_hash": "0bd72f990a5dd3a49322391b9f17ad1b6fbd067a6c9f8f8a80819ef2eac923ae",
+    "token_address": "JyP9TuXAGRyqrKYXqDpjM"
+  },
+  "revoked": {
+    "sequence": 45,
+    "timestamp": "2026-11-27T02:52:07.675Z",
+    "decision": "DENY",
+    "reason_codes": [
+      "AGENT_REVOKED"
+    ],
+    "entryHash": "dd5c2cfe9fdcb6bda19be3de18966438ceba07f5a97377cd6317fb18ea22c4fb",
+    "x402_tx_hash": null,
+    "token_address": "JyP9Twi88UyhWa24a3PGj"
+  },
+  "tampered": {
+    "sequence": 46,
+    "timestamp": "2026-11-27T02:52:08.890Z",
+    "decision": "DENY",
+    "reason_codes": [
+      "CARD_HASH_MISMATCH",
+      "CIS8_REFERENCE_MISMATCH",
+      "EXTERNAL_REFERENCE_MISSING"
+    ],
+    "entryHash": "ff9f2f3dee1249f4bd5251f4ddd7f03fd7d390dd23effa0f876f58407d45bd7a",
+    "x402_tx_hash": null,
+    "token_address": "JyP9Txoc4WUdLhFu8tLNE"
+  },
+  "transfer": {
+    "sequence": 47,
+    "timestamp": "2026-11-27T02:52:09.632Z",
+    "decision": "DENY",
+    "reason_codes": [
+      "CARD_ANCHOR_MISSING",
+      "CIS8_REFERENCE_MISMATCH",
+      "AGENT_WALLET_CLEARED"
+    ],
+    "entryHash": "096ca7e901cbf831372d507431271eb06fb11ee9f8bb040473ccf48a30bf057c",
+    "x402_tx_hash": null,
+    "token_address": "JyP9TvceCTUmgSnL6HkYz"
+  },
+  "forged": {
+    "sequence": 48,
+    "timestamp": "2026-11-27T02:52:10.624Z",
+    "decision": "DENY",
+    "reason_codes": [
+      "CALLER_SIGNATURE_INVALID"
+    ],
+    "entryHash": "36e294e7bb59c98de5b736294178d22229381d1f4d06b3f14544cb6f875d4655",
+    "x402_tx_hash": null,
+    "token_address": "JyP9TuXAGRyqrKYXqDpjM"
+  },
+  "replay": {
+    "sequence": 40,
+    "timestamp": "2026-11-27T02:47:37.766Z",
+    "decision": "DENY",
+    "reason_codes": [
+      "PAYMENT_TX_REPLAY"
+    ],
+    "entryHash": "152ba0d84dd7e3c502a14f7f989b9c97398715e3656b0d76aa42ade222be5587",
+    "x402_tx_hash": "833df69998974d89d531ee201b1ccd62ea133aa161372da362ab6dd17ebb5827",
+    "token_address": "JyP9TuXAGRyqrKYXqDpjM"
+  },
+  "sponsoredReplay": {
+    "sequence": 22,
+    "timestamp": "2026-11-27T02:42:16.583Z",
+    "decision": "DENY",
+    "reason_codes": [
+      "PAYMENT_TX_REPLAY"
+    ],
+    "entryHash": "1ea47d1b66bc20ef7abb89ea19a432f7f82890e9885be92d7f1c78f88f0fbe13",
+    "x402_tx_hash": "0bd72f990a5dd3a49322391b9f17ad1b6fbd067a6c9f8f8a80819ef2eac923ae",
+    "token_address": "JyP9TuXAGRyqrKYXqDpjM"
+  }
+}
