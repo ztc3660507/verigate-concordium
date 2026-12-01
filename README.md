@@ -6,6 +6,20 @@ VeriGate checks a Concordium agent’s badge, current owner and request signatur
 
 ## Quick start
 
+### 1-Command Zero-Wallet Judge Verification
+
+From a fresh clone, install dependencies once with `npm ci` using Node.js 24.21 or later in the 24.x series. With internet access, run:
+
+```bash
+npm run verify:testnet
+```
+
+The verifier reads Concordium Testnet gRPC v2 and the hosted registry. It checks the finalized mints, active badges and CIS-8 key owners for #1536–1537, the cleared wallet, revocation and card-hash mismatch for #1538–1540, and both 250,000 microCCD x402 transfers, including who paid each fee. Each row links to its finalized transaction on CCDScan. No wallet, `.env`, keys or faucet setup is needed.
+
+For machine-readable output, run `npm run --silent verify:testnet -- --json`. Exit code 0 means all seven live checks passed.
+
+### Run the local console
+
 Use Node.js 24.21 or a later 24.x release. The tests include live Testnet reads and need internet access.
 
 ```bash

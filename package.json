@@ -15,7 +15,8 @@
     "dev:web": "vite --config web/vite.config.ts",
     "mcp": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning dist/server/src/mcp/server.js",
     "cli": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning --import tsx src/cli/index.ts",
-    "testnet:setup": "node --env-file-if-exists=.env --import tsx scripts/testnet-setup.ts"
+    "testnet:setup": "node --env-file-if-exists=.env --import tsx scripts/testnet-setup.ts",
+    "verify:testnet": "node --disable-warning=ExperimentalWarning --import tsx scripts/verify-testnet.ts"
   },
   "dependencies": {
     "@concordium/browser-wallet-api-helpers": "^3.3.0",
