@@ -2,18 +2,19 @@
 
 VeriGate checks a Concordium agent’s badge, current owner and request signature before releasing an HTTP response. Premium requests also need a finalized CCD payment. Each decision is recorded in a SHA-256 audit chain that operators can verify and export.
 
-[Concordium Trusted Agents Hackathon](https://www.concordium.com/article/concordium-trusted-agents-hackathon-encode-club) · [Live VeriGate badge](https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9TtRgLQUv2CJoL2Wd8?network=testnet) · [VeriGate mint on CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=26892cfdae773099a96006fb294f671036ae898e5ce463626347fc9abe6c2a74)
+[Demo Video (46s)](https://youtu.be/5x_XxW_pXA0) · [8-Slide Pitch Deck (PDF)](docs/deck.pdf) · [Concordium Trusted Agents Hackathon](https://www.concordium.com/article/concordium-trusted-agents-hackathon-encode-club) · [Live VeriGate badge](https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9TtRgLQUv2CJoL2Wd8?network=testnet) · [VeriGate mint on CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=26892cfdae773099a96006fb294f671036ae898e5ce463626347fc9abe6c2a74)
 
 ## Quick start
 
-Use Node.js 24.21 or a later 24.x release. Run commands from the project directory. The tests include live Testnet reads and need internet access.
+Use Node.js 24.21 or a later 24.x release. The tests include live Testnet reads and need internet access.
 
-```powershell
-Set-Location 'D:\Antigravity\Projects\concordium-trust-gate'
-npm.cmd ci
-npm.cmd test
-npm.cmd run build
-npm.cmd start
+```bash
+git clone https://github.com/ztc3660507/verigate-concordium
+cd verigate-concordium
+npm ci
+npm test
+npm run build
+npm start
 ```
 
 Open [the local console](http://127.0.0.1:4317). The Live inspector accepts any official Testnet token ID or canonical CIS-2 address and pages through the live indexer. Read-only inspections show which checks need a signed request or payment receipt. The Trust playground exercises the authorized local Testnet accounts and the Audit trail exports decision evidence.
